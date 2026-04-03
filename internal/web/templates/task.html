@@ -1,0 +1,78 @@
+{{template "layout" .}}
+{{define "title"}}任务 #{{.Task.ID}} — ScribeVision 2{{end}}
+{{define "content"}}
+<a href="/" class="back-link">← 返回</a>
+
+<div class="card task-detail-card">
+    <div class="task-header">
+        <h1>任务 #{{.Task.ID}}</h1>
+        <span class="badge {{if eq .Task.Status "done"}}badge-done{{else if eq .Task.Status "error"}}badge-error{{else if eq .Task.Status "pending"}}badge-pending{{else}}badge-running{{end}}" id="task-status">
+            {{statusLabel .Task.Status}}
+        </span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-bar" style="width: {{.Task.Progress}}%"></div>
+    </div>
+    <div class="progress-meta">
+        <span id="progress-text">{{.Task.Progress}}%</span>
+        <span id="progress-step"></span>
+    </div>
+
+    <div class="task-message" id="task-message">等待开始…</div>
+
+    {{if .Task.VideoPath}}
+    <div class="video-preview">
+        <h3>生成的视频</h3>
+        <video controls>
+            <source src="/static/{{.Task.VideoPath}}" type="video/mp4">
+        </video>
+    </div>
+    {{end}}
+
+    {{if .Task.ErrorMsg}}
+    <div class="error-box">
+        <strong>错误：</strong>{{.Task.ErrorMsg}}
+    </div>
+    {{end}}
+</div>
+
+<script>
+(function() {
+    const taskId = {{.Task.ID}};
+    const bar = document.getElementById('progress-bar');
+    const text = document.getElementById('progress-text');
+    const msg = document.getElementById('task-message');
+    const badge = document.getElementById('task-status');
+    const step = document.getElementById('progress-step');
+
+    const evtSource = new EventSource('/api/tasks/' + taskId + '/progress');
+    evtSource.onmessage = function(e) {
+        const d = JSON.parse(e.data);
+        bar.style.width = d.progress + '%';
+        text.textContent = d.progress + '%';
+        if (d.message) msg.textContent = d.message;
+
+        if (d.status === 'done') {
+            badge.className = 'badge badge-done';
+            badge.textContent = '完成';
+            bar.classList.add('done');
+            step.textContent = '✓ 已完成';
+            evtSource.close();
+            setTimeout(function(){ location.reload(); }, 1200);
+        } else if (d.status === 'error') {
+            badge.className = 'badge badge-error';
+            badge.textContent = '出错';
+            bar.classList.add('error');
+            evtSource.close();
+            setTimeout(function(){ location.reload(); }, 1200);
+        } else {
+            badge.className = 'badge badge-running';
+            badge.textContent = d.status;
+            step.textContent = '';
+        }
+    };
+    evtSource.onerror = function() { evtSource.close(); };
+})();
+</script>
+{{end}}

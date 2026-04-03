@@ -1,0 +1,36 @@
+bin/
+data/scribe.db
+data/scribe.db-shm
+data/scribe.db-wal
+data/novels/
+data/images/
+data/audio/
+data/videos/
+configs/config.local.yaml
+configs/*.local.yaml
+*.exe
+.DS_Store
+.tools/
+.venv/
+
+# logs / tmp
+*.log
+*.tmp
+tmp/
+
+# go
+*.test
+*.out
+coverage.out
+*.prof
+
+# env
+.env
+.env.*
+
+# editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

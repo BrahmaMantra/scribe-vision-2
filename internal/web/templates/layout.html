@@ -1,0 +1,24 @@
+{{define "layout"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{block "title" .}}ScribeVision 2{{end}}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+    <script src="/static/htmx.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo"><span class="icon">▶</span> Scribe<span>Vision</span></a>
+        <div class="nav-links">
+            <a href="/">首页</a>
+        </div>
+    </nav>
+    <div class="container">
+        {{block "content" .}}{{end}}
+    </div>
+</body>
+</html>
+{{end}}

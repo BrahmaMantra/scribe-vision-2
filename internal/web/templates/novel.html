@@ -1,0 +1,50 @@
+{{template "layout" .}}
+{{define "title"}}{{.Novel.Title}} — ScribeVision 2{{end}}
+{{define "content"}}
+<a href="/" class="back-link">← 返回首页</a>
+
+<div class="page-header">
+    <h1>{{.Novel.Title}}</h1>
+    <div class="meta-row">
+        <span>{{.Novel.Author}}</span>
+        <span class="tag">{{.Novel.Platform}}</span>
+        <span style="color:var(--text-muted)">{{len .Chapters}} 章</span>
+    </div>
+</div>
+
+{{if .Tasks}}
+<h2>生成任务</h2>
+{{range .Tasks}}
+<a href="/tasks/{{.ID}}" class="card task-card">
+    <span class="task-id">#{{.ID}}</span>
+    <span class="badge {{if eq .Status "done"}}badge-done{{else if eq .Status "error"}}badge-error{{else if eq .Status "pending"}}badge-pending{{else}}badge-running{{end}}">
+        {{statusLabel .Status}}
+    </span>
+    <span style="flex:1"></span>
+    <span class="task-progress">{{.Progress}}%</span>
+</a>
+{{end}}
+{{end}}
+
+<h2>章节</h2>
+
+{{if .Chapters}}
+{{range .Chapters}}
+<div class="card chapter-card">
+    <div class="chapter-info">
+        <span class="chapter-index">{{.Index}}</span>
+        <span class="chapter-title">{{.Title}}</span>
+        {{if gt .WordCount 0}}<span class="word-count">{{.WordCount}} 字</span>{{end}}
+    </div>
+    <button class="btn btn-sm"
+            hx-post="/api/chapters/{{.ID}}/run"
+            hx-swap="none"
+            hx-disabled-elt="this">
+        生成视频
+    </button>
+</div>
+{{end}}
+{{else}}
+<p class="empty-state">章节列表为空</p>
+{{end}}
+{{end}}

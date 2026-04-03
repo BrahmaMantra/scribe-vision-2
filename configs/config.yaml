@@ -1,0 +1,38 @@
+# ScribeVision 2 配置文件
+# 环境变量可用 ${VAR_NAME} 引用
+
+server:
+  port: 8080
+  host: "0.0.0.0"
+
+# LLM 配置 — MiniMax (OpenAI 兼容接口)
+llm:
+  provider: "minimax"
+  base_url: "https://api.minimax.chat/v1"
+  api_key: "${LLM_API_KEY}"
+  model: "MiniMax-Text-01"
+
+# 文生图配置
+imagery:
+  provider: "jimeng"
+  base_url: "https://jimeng.jianying.com/api"
+  api_key: "${IMAGERY_API_KEY}"
+  style: "anime"
+
+# TTS 配置
+tts:
+  provider: "volcano"
+  app_id: "${TTS_APP_ID}"
+  token: "${TTS_TOKEN}"
+  voice: "zh_female_qingxin"
+
+# 抖音开放平台
+douyin:
+  client_key: "${DOUYIN_CLIENT_KEY}"
+  client_secret: "${DOUYIN_CLIENT_SECRET}"
+  redirect_uri: "http://localhost:8080/callback/douyin"
+
+# 数据目录
+data:
+  db_path: "data/scribe.db"
+  data_dir: "data"

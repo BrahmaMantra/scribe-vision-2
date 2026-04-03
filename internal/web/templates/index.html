@@ -1,0 +1,70 @@
+{{template "layout" .}}
+{{define "title"}}ScribeVision 2 — 小说可视化引擎{{end}}
+{{define "content"}}
+<div class="hero">
+    <h1>小说 → AI 分镜 → 短视频</h1>
+    <p class="subtitle">粘贴番茄小说链接，一键生成可发布的抖音短视频</p>
+
+    <form class="input-group" hx-post="/api/novels" hx-target="#novel-list" hx-swap="innerHTML" hx-indicator="#add-spinner">
+        <input type="text" name="url" placeholder="粘贴番茄小说 URL，如 https://fanqienovel.com/page/xxxxx" required autocomplete="off" spellcheck="false">
+        <button type="submit" class="btn">
+            <span class="htmx-indicator" id="add-spinner"></span>
+            解析小说
+        </button>
+    </form>
+</div>
+
+<div id="novel-list">
+{{if .Novels}}
+<h2>已导入</h2>
+{{range .Novels}}
+<a href="/novels/{{.ID}}" class="card">
+    <h3>{{.Title}}</h3>
+    <div class="meta">
+        <span>{{.Author}}</span>
+        <span class="sep">·</span>
+        <span>{{.Platform}}</span>
+    </div>
+</a>
+{{end}}
+{{else}}
+<div class="empty-state">
+    <p>还没有导入小说，粘贴链接开始吧 ↑</p>
+</div>
+{{end}}
+</div>
+
+<h2>工作流</h2>
+<div class="features">
+    <div class="feature">
+        <span class="icon">📖</span>
+        <h4>智能爬取</h4>
+        <p>番茄小说 API 直取章节</p>
+    </div>
+    <div class="feature">
+        <span class="icon">🎬</span>
+        <h4>AI 分镜</h4>
+        <p>MiniMax 生成分镜脚本</p>
+    </div>
+    <div class="feature">
+        <span class="icon">🖼</span>
+        <h4>文生图</h4>
+        <p>每个场景生成画面</p>
+    </div>
+    <div class="feature">
+        <span class="icon">🔊</span>
+        <h4>语音合成</h4>
+        <p>Edge-TTS 智能配音</p>
+    </div>
+    <div class="feature">
+        <span class="icon">🎞</span>
+        <h4>视频合成</h4>
+        <p>Ken Burns + ASS 字幕</p>
+    </div>
+    <div class="feature">
+        <span class="icon">📱</span>
+        <h4>抖音发布</h4>
+        <p>API 自动上传发布</p>
+    </div>
+</div>
+{{end}}
